@@ -1,0 +1,82 @@
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+#include "version.h"
+
+IDI_APP ICON "app.ico"
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "app.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION APP_VER_RC
+PRODUCTVERSION APP_VER_RC
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo" BEGIN BLOCK "041204b0" BEGIN
+    VALUE "CompanyName", "랜드노트"
+    VALUE "FileDescription", "LandNoteZip 압축·해제"
+    VALUE "FileVersion", APP_VERSION_A
+    VALUE "ProductName", "LandNoteZip"
+    VALUE "ProductVersion", APP_VERSION_A
+    VALUE "OriginalFilename", "LandNoteZip.exe"
+    VALUE "LegalCopyright", "랜드노트. 7-Zip 소스 사용(Copyright (C) Igor Pavlov, GNU LGPL + unRAR 제한)"
+  END END
+  BLOCK "VarFileInfo" BEGIN VALUE "Translation", 0x0412, 1200 END
+END
+
+LANGUAGE LANG_KOREAN, SUBLANG_DEFAULT
+
+IDD_PASSWORD DIALOGEX 0, 0, 230, 92
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "암호"
+FONT 9, "맑은 고딕"
+BEGIN
+  LTEXT "", IDC_TEXT, 10, 8, 210, 26
+  EDITTEXT IDC_PW, 10, 37, 210, 14, ES_PASSWORD | ES_AUTOHSCROLL
+  AUTOCHECKBOX "암호 보이기", IDC_SHOWPW, 10, 55, 80, 11
+  DEFPUSHBUTTON "확인", IDOK, 114, 70, 50, 15
+  PUSHBUTTON "취소", IDCANCEL, 170, 70, 50, 15
+END
+
+IDD_CONFLICT DIALOGEX 0, 0, 290, 122
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "같은 이름의 파일이 있습니다"
+FONT 9, "맑은 고딕"
+BEGIN
+  LTEXT "", IDC_TEXT, 10, 8, 270, 28, SS_NOPREFIX
+  LTEXT "지금 있는 파일", -1, 10, 40, 66, 10
+  LTEXT "", IDC_OLD, 78, 40, 202, 10
+  LTEXT "압축 파일 안", -1, 10, 53, 66, 10
+  LTEXT "", IDC_NEW, 78, 53, 202, 10
+  AUTOCHECKBOX "나머지에도 똑같이 하기", IDC_ALL, 10, 74, 140, 11
+  PUSHBUTTON "덮어쓰기", IDC_OVER, 10, 98, 62, 15
+  PUSHBUTTON "건너뛰기", IDC_SKIP, 78, 98, 62, 15
+  DEFPUSHBUTTON "둘 다 두기", IDC_BOTH, 146, 98, 62, 15
+  PUSHBUTTON "멈추기", IDCANCEL, 218, 98, 62, 15
+END
+
+IDD_RESULT DIALOGEX 0, 0, 360, 200
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "결과"
+FONT 9, "맑은 고딕"
+BEGIN
+  LTEXT "", IDC_TEXT, 10, 8, 340, 26, SS_NOPREFIX
+  EDITTEXT IDC_LISTTEXT, 10, 38, 340, 132, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | ES_AUTOHSCROLL | WS_VSCROLL | WS_HSCROLL
+  PUSHBUTTON "내용 복사", IDC_COPY, 10, 178, 60, 15
+  DEFPUSHBUTTON "닫기", IDOK, 290, 178, 60, 15
+END
+
+IDD_SETTINGS DIALOGEX 0, 0, 290, 168
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "탐색기 연결"
+FONT 9, "맑은 고딕"
+BEGIN
+  AUTOCHECKBOX "탐색기 오른쪽 단추 메뉴에 넣기", IDC_MENU, 10, 10, 270, 11
+  LTEXT "압축 파일에는 '여기에 풀기'와 '새 폴더에 풀기', 그 밖의 파일과 폴더에는 '압축하기'가 생깁니다. 윈도우 11에서는 '추가 옵션 표시' 안에 나옵니다.", -1, 22, 23, 258, 28
+  AUTOCHECKBOX "압축 파일을 두 번 눌러 여는 프로그램으로 등록", IDC_ASSOC, 10, 56, 270, 11
+  LTEXT "등록한 뒤 [기본 앱 설정]에서 LandNoteZip을 직접 골라야 바뀝니다. 윈도우가 프로그램이 마음대로 바꾸지 못하게 막아 두었기 때문입니다.", -1, 22, 69, 258, 28
+  PUSHBUTTON "기본 앱 설정 열기", IDC_DEFAPPS, 22, 99, 90, 15
+  LTEXT "", IDC_NOTE, 10, 120, 270, 20
+  DEFPUSHBUTTON "적용", IDOK, 174, 146, 50, 15
+  PUSHBUTTON "취소", IDCANCEL, 230, 146, 50, 15
+END

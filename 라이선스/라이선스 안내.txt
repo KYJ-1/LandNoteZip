@@ -1,0 +1,27 @@
+﻿LandNoteZip 라이선스 안내
+=========================
+
+LandNoteZip 은 압축과 해제 계산에 7-Zip 26.06 의 소스를 실행 파일 안에 넣어 씁니다.
+
+7-Zip   Copyright (C) 1999-2026 Igor Pavlov      https://www.7-zip.org
+        받은 곳: https://github.com/ip7z/7zip (태그 26.06, 커밋 d3296e39e1f1f92c7b41c0c3848e65640428d42d)
+        쓰지 않는 폴더(UI, Bundles 등)만 뺐고, 소스 파일의 내용은 고치지 않았습니다.
+
+부분별 라이선스
+  - 7-Zip 대부분                : GNU LGPL 2.1 이상        → "GNU LGPL 2.1.txt", "7-Zip License.txt"
+  - RAR 을 푸는 부분            : GNU LGPL + unRAR 제한    → "unRAR License.txt"
+      이 코드는 RAR(WinRAR) 과 호환되는 압축 프로그램을 만드는 데 쓸 수 없습니다.
+      The unRAR code may not be used to develop a RAR (WinRAR) compatible archiver.
+      그래서 LandNoteZip 도 RAR 은 풀기만 합니다.
+  - Zstandard 해제, xxHash      : BSD                      → "7-Zip License.txt"
+  - mingw-w64 실행 지원 코드    : 자체 허용 라이선스       → "mingw-w64 COPYING.txt"
+  - LLVM libc++ 실행 지원 코드  : Apache 2.0 + LLVM 예외   → "LLVM libc++ LICENSE.txt"
+  - LandNoteZip 이 새로 쓴 부분(소스\src, tests, build.py) : GNU LGPL 2.1 이상
+
+소스
+  이 프로그램의 전체 소스와 만드는 방법(build.py 맨 위 설명)은 '소스' 폴더 또는 소스 zip 에 함께 있습니다.
+  받은 사람은 LGPL 에 따라 소스를 고쳐 다시 만들 수 있습니다.
+  프로그램을 다른 사람에게 줄 때는 이 '라이선스' 폴더와 소스를 함께 주세요.
+
+이 프로그램은 아무런 보증 없이 제공됩니다.
+RAR 은 Alexander Roshal 의 상표입니다. 7-Zip 은 Igor Pavlov 의 프로그램입니다.

@@ -1,0 +1,9 @@
+*.exe
+/배포용/
+/설정/
+/out/
+venv/
+.build/
+__pycache__/
+/소스/tests/vm/
+/소스/tests/nas_test.py
