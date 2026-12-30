@@ -5,6 +5,11 @@
 
 ![풀기 화면](소스/manual/02_풀기.png)
 
+## 내려받기
+
+[LandNoteZip_v1.0.0.zip](https://github.com/KYJ-1/LandNoteZip/releases/download/v1.0.0/LandNoteZip_v1.0.0.zip)을 받아 풀고 `LandNoteZip_v1.0.0.exe`를 실행합니다.
+전자서명이 없어 "Windows의 PC 보호" 화면이 나올 수 있습니다. [추가 정보] → [실행]을 누르면 됩니다.
+
 ## 되는 형식
 
 | 형식 | 압축 | 풀기 |
